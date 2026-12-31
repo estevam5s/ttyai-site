@@ -64,5 +64,5 @@ export function porDia<T>(l: readonly T[], quando: (x: T) => string | number | D
 export function quebrar<T>(l: readonly T[], nome: (x: T) => string, quando: (x: T) => string | number | Date | null | undefined, quanto: (x: T) => number = () => 1) {
   const m = new Map<string, T[]>();
   for (const x of l) { const k = nome(x); m.set(k, [...(m.get(k) ?? []), x]); }
-  return [...m].map(([k, v]) => ({ nome: k, dias: porDia(v, quando, quanto) }));
+  return Array.from(m).map(([k, v]) => ({ nome: k, dias: porDia(v, quando, quanto) }));
 }

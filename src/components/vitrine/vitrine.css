@@ -44,6 +44,9 @@ body:has(.vt){background:#0b0b0b}
   .vt-borda{display:block;position:fixed;z-index:40;inset:8px 8px 8px var(--vt-lat);border-radius:14px;box-shadow:0 0 0 80px var(--vt-moldura);pointer-events:none;transition:left .26s var(--vt-curva)}
 }
 
+.vt[data-cheio] .vt-corpo{height:100dvh;min-height:0}.vt[data-cheio] .vt-dentro{height:100%;max-width:none;padding:0;overflow-y:auto}
+@media (max-width:1023px){.vt[data-cheio] .vt-corpo{height:calc(100dvh - 54px)}}
+
 /* barra lateral */
 .vt-rail{position:fixed;inset:0 auto 0 0;z-index:50;width:var(--vt-lat);display:flex;flex-direction:column;overflow:hidden;color:#e3e3e3;background:radial-gradient(150% 26% at 10% 103%,color-mix(in oklab,var(--vt-luz) 72%,#000) 0%,color-mix(in oklab,var(--vt-luz) 34%,transparent) 36%,transparent 78%),var(--vt-moldura);transition:width .26s var(--vt-curva)}
 .vt-rail a{color:inherit;text-decoration:none}.vt-rail :is(a,button):focus-visible{outline-color:#7fd8ff;outline-offset:-2px}
