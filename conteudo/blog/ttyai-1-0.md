@@ -6,7 +6,7 @@ cor: laca
 cmd: ttyai
 resumo: Um agente de IA para o terminal com a interface, os comandos e a documentação em português do Brasil.
 ---
-A ttyai é um agente de IA que roda no terminal. Você abre a pasta do projeto, escreve o que precisa e ela lê os arquivos, edita, roda os testes e mostra o que mudou. De fábrica ela trabalha sem parar para perguntar; se preferir confirmar cada passo, [duas regras](/blog/permissoes-sem-susto) resolvem.
+A ttyai é um agente de IA que roda no terminal. Você abre a pasta do projeto, escreve o que precisa e ela lê os arquivos, edita, roda os testes e mostra o que mudou. Desde a versão 1.1 ela pergunta antes de editar e de rodar comandos, e você [libera o que quiser](/blog/permissoes-sem-susto).
 
 ## O que veio na 1.0
 

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./painel.css";
+@import "../components/vitrine/vitrine.css";
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --color-background: #f6f6f4; --color-foreground: #17181a; --color-card: #fff; --color-card-foreground: #17181a; --color-popover: #fff; --color-popover-foreground: #17181a;

@@ -49,6 +49,12 @@ principal() {
   # sem "local": a limpeza roda depois que a função termina
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/ttyai.XXXXXX")"; trap 'rm -rf "$tmp"' EXIT
   diz "ttyai $versao para $alvo"
+  # o pacote tem uns 110 MB e o programa aberto, uns 300 MB: conferir antes evita parar no meio
+  local pasta livre
+  for pasta in "$tmp" "$HOME"; do
+    livre="$(df -Pk "$pasta" 2>/dev/null | awk 'NR==2 { print int($4 / 1024) }')"
+    if [ -n "$livre" ] && [ "$livre" -lt 600 ]; then falha "Há só $livre MB livres em $pasta. A instalação pede uns 600 MB. Esvazie a lixeira ou apague arquivos grandes e rode de novo."; fi
+  done
   curl -fL --retry 3 --progress-bar -o "$tmp/$arquivo" "$base/$arquivo" || falha "O download falhou: $base/$arquivo. Confira a internet e o espaço no disco."
   curl -fsSL --retry 3 -o "$tmp/SOMAS.txt" "$base/SOMAS.txt" || falha "Não consegui baixar os códigos de conferência."
 

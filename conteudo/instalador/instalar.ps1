@@ -30,6 +30,8 @@
   New-Item -ItemType Directory -Path $tmp | Out-Null
   try {
     Diz "ttyai $versao para $alvo"
+    $disco = Get-PSDrive -Name ([IO.Path]::GetPathRoot($tmp).Substring(0, 1)) -ErrorAction SilentlyContinue
+    if ($disco -and $disco.Free -and $disco.Free -lt 600MB) { throw "Há só $([int]($disco.Free / 1MB)) MB livres no disco $($disco.Name). A instalação pede uns 600 MB. Libere espaço e rode de novo." }
     $pacote = Join-Path $tmp $arquivo
     Invoke-WebRequest -UseBasicParsing "$site/baixar/$versao/$arquivo" -OutFile $pacote
     $somas = [string](Invoke-RestMethod "$site/baixar/$versao/SOMAS.txt")

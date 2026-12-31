@@ -8,7 +8,7 @@ export const PERGUNTAS: [string, [string, string][]][] = [
   ["Seus dados", [
     ["O meu código passa pelo servidor de vocês?", "Não. O programa fala direto com o provedor do modelo. Este site só recebe o pedido de download e a pergunta se há versão nova."],
     ["Onde ficam as conversas e as chaves?", "No seu computador, em ~/.local/share/ttyai. Quem apaga é você."],
-    ["Ela pode apagar meus arquivos?", "Pode. De fábrica ela edita e roda comandos sem perguntar, e só pede licença para ler arquivos .env. Em Permissões você define o que ela faz sozinha, o que pergunta e o que nunca faz. O /desfazer volta os arquivos alterados pela última mensagem."],
+    ["Ela pode apagar meus arquivos?", "Só se você deixar. Ela pergunta antes de editar um arquivo e antes de rodar um comando, e também para ler arquivos .env. Em Permissões você define o que ela faz sozinha, o que pergunta e o que nunca faz. O /desfazer volta os arquivos alterados pela última mensagem."],
   ]],
   ["Origem", [
     ["Qual a diferença para o opencode?", "O motor é o mesmo. A ttyai acrescenta o português, os pedidos prontos, a marca, o instalador próprio e o terminal web. Se você prefere inglês e o aplicativo de mesa, use o opencode."],

@@ -4,16 +4,16 @@ import { Loader2 } from "lucide-react";
 
 export function Pane({ title, action, children, className = "" }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; i?: number }) {
   return (
-    <section className={`cb-pane p-5 sm:p-6 ${className}`}>
-      {(title || action) && <header className="mb-4 flex min-h-[30px] flex-wrap items-center justify-between gap-2">{title && <h2 className="text-[16px] font-semibold tracking-[-0.02em]">{title}</h2>}{action}</header>}
+    <section className={`cb-pane p-4 ${className}`}>
+      {(title || action) && <header className="mb-4 flex min-h-[30px] flex-wrap items-center justify-between gap-2">{title && <h2 className="vt-tit">{title}</h2>}{action}</header>}
       {children}
     </section>
   );
 }
 export function PageTitle({ title, sub, children }: { title: string; sub?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0"><h1 className="text-[28px] font-semibold leading-tight tracking-[-0.035em]">{title}</h1>{sub && <p className="mt-1 max-w-[760px] text-[14px] text-muted-foreground">{sub}</p>}</div>
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0"><h1 className="text-[20px] font-[660] leading-tight tracking-[-0.02em]">{title}</h1>{sub && <p className="mt-1 max-w-[760px] text-[13px] text-muted-foreground">{sub}</p>}</div>
       {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
     </div>
   );
@@ -21,7 +21,7 @@ export function PageTitle({ title, sub, children }: { title: string; sub?: React
 const COR: Record<string, string> = { ok: "bg-[var(--cb-up-soft)] text-[var(--cb-up)]", aviso: "bg-[var(--cb-warn-soft)] text-[var(--cb-warn)]", erro: "bg-[var(--cb-down-soft)] text-[var(--cb-down)]", info: "bg-[var(--cb-sea-soft)] text-[var(--cb-sea)]", nada: "bg-muted text-muted-foreground" };
 export const Badge = ({ k, children }: { k: string; children: ReactNode }) => <span className={`inline-flex h-[22px] items-center whitespace-nowrap rounded-full px-2.5 text-[11.5px] font-medium ${COR[k] ?? COR.nada}`}>{children}</span>;
 export function Numero({ rotulo, valor, sub }: { rotulo: string; valor: ReactNode; sub?: ReactNode }) {
-  return <div className="cb-pane p-5"><p className="text-[13px] text-muted-foreground">{rotulo}</p><p className="cb-num mt-2 text-[28px] leading-none">{valor}</p>{sub && <p className="mt-2 text-[12.5px] text-muted-foreground">{sub}</p>}</div>;
+  return <div className="cb-pane px-4 py-3.5"><p className="vt-tit">{rotulo}</p><p className="cb-num mt-1.5 text-[19px] leading-none">{valor}</p>{sub && <p className="mt-2 text-[12.5px] text-muted-foreground">{sub}</p>}</div>;
 }
 export function Nota({ v }: { v: number }) {
   const c = v >= 85 ? "var(--cb-up)" : v >= 60 ? "var(--cb-warn)" : "var(--cb-down)";
@@ -32,7 +32,7 @@ export function Barras({ itens }: { itens: { nome: string; valor: number; href?:
   if (!itens.length) return <Vazio>Sem dados ainda.</Vazio>;
   return <ul className="grid gap-2.5">{itens.map((r) => <li key={r.nome} className="grid grid-cols-[minmax(0,150px)_1fr_auto] items-center gap-3 text-[13.5px] max-sm:grid-cols-[minmax(0,105px)_1fr_auto]">{r.href ? <a href={r.href} className="truncate hover:underline">{r.nome}</a> : <span className="truncate" title={r.nome}>{r.nome}</span>}<span className="h-2 overflow-hidden rounded-full bg-muted"><span className="block h-full rounded-full bg-[var(--ac)]" style={{ width: `${Math.max(1.5, (r.valor / m) * 100)}%` }} /></span><span className="cb-num min-w-10 text-right">{r.valor.toLocaleString("pt-BR")}</span></li>)}</ul>;
 }
-export const Vazio = ({ children }: { children: ReactNode }) => <div className="cb-hatch rounded-[18px] px-6 py-9 text-center text-[13.5px] text-muted-foreground">{children}</div>;
+export const Vazio = ({ children }: { children: ReactNode }) => <div className="cb-hatch rounded-[14px] px-6 py-9 text-center text-[13.5px] text-muted-foreground">{children}</div>;
 
 export type Resposta = { ok?: string; erro?: string; confirmar?: boolean } | undefined;
 export function Aviso({ r }: { r: Resposta }) {

@@ -8,4 +8,3 @@ export const MENU: { t: string | null; itens: ItemMenu[] }[] = [
   { t: "Site", itens: [i("/mensagens", "Mensagens", Inbox), i("/downloads", "Downloads", Download)] },
   { t: "Conta", itens: [i("/historico", "Histórico", History), i("/seguranca", "Segurança", ShieldCheck), i("/ajustes", "Ajustes", Settings)] },
 ];
-export const menuDe = () => MENU;
