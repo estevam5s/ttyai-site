@@ -1,0 +1,23 @@
+export const PERGUNTAS: [string, [string, string][]][] = [
+  ["Preço e modelos", [
+    ["A ttyai é paga?", "Não. O programa é gratuito e tem código aberto, com licença MIT. O que pode custar é o modelo, cobrado pelo provedor que você escolher."],
+    ["Preciso de uma chave para experimentar?", "Não. Na primeira vez aparecem modelos gratuitos do OpenCode Zen, um serviço da equipe do opencode, com limite e regras deles. Para trabalho sério, use a sua chave ou um modelo no próprio computador."],
+    ["Posso usar minha assinatura do ChatGPT, do Claude ou do Copilot?", "Depende de cada serviço. A tela de conexão mostra quais aceitam login. Alguns provedores restringem o uso da assinatura fora dos aplicativos deles: confira as regras antes."],
+    ["Funciona sem internet?", "Funciona com modelo local, por LM Studio, Ollama ou llama.cpp. A qualidade depende do modelo e do computador."],
+  ]],
+  ["Seus dados", [
+    ["O meu código passa pelo servidor de vocês?", "Não. O programa fala direto com o provedor do modelo. Este site só recebe o pedido de download e a pergunta se há versão nova."],
+    ["Onde ficam as conversas e as chaves?", "No seu computador, em ~/.local/share/ttyai. Quem apaga é você."],
+    ["Ela pode apagar meus arquivos?", "Pode. De fábrica ela edita e roda comandos sem perguntar, e só pede licença para ler arquivos .env. Em Permissões você define o que ela faz sozinha, o que pergunta e o que nunca faz. O /desfazer volta os arquivos alterados pela última mensagem."],
+  ]],
+  ["Origem", [
+    ["Qual a diferença para o opencode?", "O motor é o mesmo. A ttyai acrescenta o português, os pedidos prontos, a marca, o instalador próprio e o terminal web. Se você prefere inglês e o aplicativo de mesa, use o opencode."],
+    ["Quem mantém?", "Estevam Souza, desenvolvedor de Florianópolis. Não é uma empresa e não há equipe de plantão."],
+    ["Posso ter as duas instaladas?", "Pode. Os programas, as pastas e as configurações têm nomes diferentes."],
+  ]],
+  ["Problemas", [
+    ["O terminal diz que não conhece ttyai", "Abra uma janela nova do terminal. Se continuar, confira se ~/.ttyai/bin está no PATH."],
+    ["O Windows ou o macOS bloqueou o programa", "Os pacotes ainda não têm assinatura paga. Em Instalar está o que fazer em cada sistema e como conferir o código SHA-256."],
+    ["O modelo não edita os arquivos", "Nem todo modelo sabe usar ferramentas. Na página do provedor, marque \"Só os que usam ferramentas\"."],
+  ]],
+];

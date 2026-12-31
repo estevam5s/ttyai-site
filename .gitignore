@@ -1,0 +1,12 @@
+node_modules
+.next
+.env
+.env.*
+!.env.example
+seed*.json
+*.tsbuildinfo
+next-env.d.ts
+._*
+.DS_Store
+run.log
+deploy/cli/ttyai

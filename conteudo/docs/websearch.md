@@ -1,0 +1,109 @@
+
+Quando você pede informações atualizadas, o ttyai pode pesquisar na web, ler os resultados e incluir links para as fontes na resposta.
+
+```text
+Find the latest Bun release and summarize the changes.
+```
+
+Na primeira pesquisa, o ttyai pede permissão para pesquisar na web e solicita que você escolha um provedor. A escolha fica salva para as próximas sessões.
+
+## Provedores
+
+O ttyai inclui cinco provedores de pesquisa:
+
+| Provedor | ID | Variável de ambiente |
+| --- | --- | --- |
+| Exa | `exa` | `EXA_API_KEY` |
+| Firecrawl | `firecrawl` | `FIRECRAWL_API_KEY` |
+| Parallel | `parallel` | `PARALLEL_API_KEY` |
+| Tavily | `tavily` | `TAVILY_API_KEY` |
+| TinyFish | `tinyfish` | `TINYFISH_API_KEY` (opcional) |
+
+Conecte uma conta pela TUI com `/connect`, ou defina a variável de ambiente do provedor antes de iniciar o ttyai.
+
+```bash
+$ TAVILY_API_KEY=your-key ttyai
+```
+
+### Claude Agent
+
+Ao conectar o [Claude Agent](https://opencode.ai/docs/claude-agent), você também ganha um provedor de pesquisa com o ID `claude-agent`. Ele usa o WebSearch do Claude Code, então as pesquisas contam no seu plano Claude e não exigem uma chave de API de pesquisa. Qualquer modelo pode usar esse provedor, não só o Claude.
+
+O Claude Agent nunca é escolhido automaticamente. Selecione-o em `ttyai.jsonc`:
+
+```jsonc title="ttyai.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": {
+    "provider": "claude-agent",
+  },
+}
+```
+
+O WebSearch retorna o conteúdo das páginas criptografado, por isso cada pesquisa precisa ser executada por um modelo Claude. O Haiku faz a pesquisa e apresenta um resumo breve dos resultados, seguido dos links. As pesquisas usam as configurações de conexão do provedor Claude Agent e a conta usada mais recentemente nas conversas.
+
+## Seleção
+
+Defina um provedor em `ttyai.jsonc` para que o ttyai não peça uma escolha.
+
+```jsonc title="ttyai.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": {
+    "provider": "tavily",
+  },
+}
+```
+
+Use `"random"` para escolher automaticamente um provedor disponível. Cada sessão usa o mesmo provedor até ele atingir o limite de requisições.
+
+```jsonc title="ttyai.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": {
+    "provider": "random",
+  },
+}
+```
+
+## Limites
+
+Quando um provedor retorna HTTP 429, a seleção aleatória repete a pesquisa com outro provedor disponível. O provedor que atingiu o limite fica indisponível pelo tempo indicado em `Retry-After`, ou por 60 segundos se a resposta não indicar um tempo válido.
+
+```text
+Exa returns HTTP 429
+→ Exa enters cooldown
+→ ttyai retries with another provider
+```
+
+Se todos os provedores estiverem em espera, a pesquisa falha imediatamente. Mover uma sessão ou reiniciar seu servidor limpa a seleção salva. Os tempos de espera são compartilhados entre as sessões do mesmo espaço de trabalho.
+
+## Permissões
+
+As pesquisas na web usam a ação de permissão `websearch` e o texto pesquisado como recurso. Peça confirmação antes de executar pesquisas que não estejam explicitamente permitidas.
+
+```jsonc title="ttyai.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "ask",
+    },
+  ],
+}
+```
+
+Consulte [Permissões](/docs/permissions) para ver a ordem de aplicação e como as regras são avaliadas.
+
+## Desativar
+
+Defina `websearch` como `false` para remover a ferramenta de pesquisa na web das requisições ao modelo.
+
+```jsonc title="ttyai.jsonc"
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": false,
+}
+```

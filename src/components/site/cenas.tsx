@@ -1,0 +1,16 @@
+"use client";
+import { useEffect, useState } from "react";
+import { ChevronRight, Folder, Files } from "lucide-react";
+const usa = (n: number, ms: number) => { const [i, s] = useState(0); useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) { s(n - 1); return; } const t = setInterval(() => s((x) => (x + 1) % (n + 2)), ms); return () => clearInterval(t); }, [n, ms]); return Math.min(i, n - 1); };
+/** Celular pedindo, servidor fazendo. */
+export function CenaRemota() {
+  const i = usa(4, 1500), L = ["ttyai no servidor", "lendo o projeto", "rodando os testes", "pronto, 3 arquivos mudaram"];
+  return <div className="pontos relative h-[208px] overflow-hidden bg-[#111112]" aria-hidden><div className="absolute left-[11%] top-10 h-[230px] w-[104px] rounded-[20px] border-[5px] border-[#2b2b33] bg-[#17171b] p-2.5 pt-6"><span className="linha-entra ml-auto block h-[27px] w-[62px] rounded-xl rounded-br-sm bg-[#ff6a4a]" /><span key={i} className="linha-entra mt-3 block h-[30px] w-[66px] rounded-xl rounded-bl-sm bg-[#34343d] p-2"><i className="block h-[4px] w-full rounded bg-[#5a5a66]" /><i className="mt-1.5 block h-[4px] rounded bg-[#5a5a66]" style={{ width: `${35 + i * 20}%` }} /></span></div><svg className="absolute left-[33%] top-14 h-[70px] w-[26%]" viewBox="0 0 120 70" fill="none"><path d="M2 60C30 10 70 4 118 14" stroke="#5a5a66" strokeWidth="1.5" strokeDasharray="4 5"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.2s" repeatCount="indefinite" /></path></svg><div className="term absolute right-[7%] top-8 h-[136px] w-[48%]"><div className="term-topo !h-[22px]"><i /><i /><i /></div><div className="p-3 text-[11.5px] leading-[1.75]">{L.slice(0, i + 1).map((x, k) => <span key={x} className="linha-entra block truncate"><span className={k === 3 ? "g" : "v"}>{k === 3 ? "✓" : ">"}</span> {x}</span>)}</div></div></div>;
+}
+/** Árvore de pastas e a skill entrando. */
+export function CenaSkill() {
+  const alvo = "curl -fsSL .../i/security-audit | sh", [n, setN] = useState(0);
+  useEffect(() => { if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(alvo.length + 9); return; } const t = setInterval(() => setN((x) => (x > alvo.length + 45 ? 0 : x + 1)), 75); return () => clearInterval(t); }, [alvo.length]);
+  const pronto = n > alvo.length + 5;
+  return <div className="pontos relative h-[208px] overflow-hidden bg-[#111112]" aria-hidden><div className="absolute left-[8%] top-6 h-[160px] w-[42%] rounded-xl bg-[#1b1b1f] p-4 text-[12px] text-[#d0d0d6]"><span className="mb-2.5 flex items-center gap-2 text-[11px] text-[#9a9aa2]"><Files size={12} />projeto</span>{[".ttyai", "skills", ...(pronto ? ["security-audit"] : [])].map((x, i) => <span key={x} className={`flex items-center gap-1.5 py-1 ${i === 2 ? "linha-entra text-[#ff7d61]" : ""}`} style={{ paddingLeft: i * 13 }}><ChevronRight size={11} className="text-[#77777f]" /><Folder size={13} />{x}</span>)}</div><div className="term absolute -right-3 top-[70px] h-[150px] w-[59%]"><div className="term-topo !h-[24px]"><i /><i /><i /></div><div className="p-3.5 text-[11.5px]"><span className="v">$ </span>{alvo.slice(0, n)}{!pronto && <span className="cursor" />}{pronto && <span className="linha-entra g block pt-1">✓ skill instalada</span>}</div></div></div>;
+}

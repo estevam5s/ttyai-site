@@ -1,0 +1,6 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FERRAMENTAS } from "@/dados/ferramentas";
+import { Cruz, Titulo } from "@/components/site/casca";
+export const metadata: Metadata = { title: "Ferramentas do agente", description: "O que a ttyai pode usar no seu projeto e o nome de cada ação nas permissões.", alternates: { canonical: "/ferramentas" } };
+export default function Ferramentas() { return <><Titulo t="O que o agente tem na mão" s="O modelo escolhe a ferramenta, a ttyai confere a permissão e só então executa. O nome em código é o que você usa nas regras de permissão." /><div className="caixa py-12"><ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{FERRAMENTAS.map((f) => <li key={f.n} id={f.n} className="scroll-mt-24"><Link href={`/docs/${f.doc}`} className="cartao h-full !flex-row gap-4 target:border-[var(--laca)]"><span className="icone !bg-[var(--cartao-2)]"><f.i size={20} strokeWidth={1.8} aria-hidden /></span><span><b>{f.t}</b><span className="mt-1 block text-[14.5px] leading-snug text-[var(--t2)]">{f.d}.</span>{f.p && <code className="mt-2.5 inline-block rounded bg-[var(--cartao-2)] px-2 py-0.5 text-[12.5px] text-[var(--t2)]">{f.p}</code>}</span></Link></li>)}</ul></div><Cruz l={[["/docs/permissions", "Permissões"], ["/docs/tools", "Detalhes de cada uma"], ["/mcp", "Ligar outras por MCP"]]} /></>; }

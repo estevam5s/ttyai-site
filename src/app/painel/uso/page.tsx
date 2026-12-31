@@ -1,0 +1,14 @@
+import Link from "next/link";
+import { motor } from "@/lib/motor";
+import { curtoS, dias, REST, type Stats } from "@/lib/uso";
+import { Grafico } from "@/components/ui/bento";
+import { Barras, Numero, PageTitle, Pane, Vazio } from "@/components/painel/ui";
+export const metadata = { title: "Uso" };
+export default async function Uso({ searchParams }: { searchParams: Promise<{ d?: string }> }) {
+  const n = [7, 30, 90].includes(Number((await searchParams).d)) ? Number((await searchParams).d) : 30, r = await motor<{ data: Stats }>(`/api/experimental/session/stats?tools=detail&from=${Date.now() - n * 864e5}&timezone=America/Sao_Paulo`), u = r?.data ?? REST, m = new Map(u.activity.map((a) => [a.date, a.steps])), us = u.tools.usage ?? [];
+  return <><PageTitle title="Uso" sub="Contado pela própria ttyai no servidor. O custo é o preço de tabela do provedor; o que é gratuito aparece como zero.">{[7, 30, 90].map((x) => <Link key={x} href={`?d=${x}`} aria-current={x === n ? "page" : undefined} className={`cb-btn cb-btn-sm ${x === n ? "cb-btn-ink" : ""}`}>{x} dias</Link>)}</PageTitle>
+    <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4"><Numero rotulo="Pedidos" valor={curtoS(u.prompts)} sub={`${u.sessions} conversas`} /><Numero rotulo="Etapas" valor={curtoS(u.steps)} sub="idas ao modelo" /><Numero rotulo="Tokens" valor={curtoS(u.tokens.input + u.tokens.output + u.tokens.reasoning + u.tokens.cache.read)} sub={`${curtoS(u.tokens.cache.read)} do cache`} /><Numero rotulo="Custo" valor={`US$ ${u.cost.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}`} sub={`${u.activeDays} ${u.activeDays === 1 ? "dia" : "dias"} de uso`} /></div>
+    <div className="grid gap-4 lg:grid-cols-2"><div className="lg:col-span-2 [&>section]:min-h-[290px]"><Grafico className="!col-auto !row-auto" titulo="Etapas por dia" nomeA="Etapas" nomeB="" pontos={dias(Math.min(n, 60)).map((d) => ({ d: d.r, a: m.get(d.d) ?? 0, b: 0 }))} /></div>
+      <Pane title="Ferramentas"><Barras itens={us.slice(0, 12).map((x) => ({ nome: x.name, valor: x.calls }))} /></Pane>
+      <Pane title="Modelos">{u.models.length ? <div className="cb-scroll overflow-x-auto"><table className="cb-table w-full text-[13px]"><thead><tr><th>Modelo</th><th>Etapas</th><th>Tokens</th><th>Custo</th></tr></thead><tbody>{u.models.map((x) => <tr key={x.model.providerID + x.model.id}><td><span className="block font-medium">{x.model.id.split("/").pop()}</span><span className="cb-faint text-[12px]">{x.model.providerID}</span></td><td className="cb-num">{x.steps}</td><td className="cb-num">{curtoS(x.tokens.input + x.tokens.output + x.tokens.cache.read)}</td><td className="cb-num">US$ {x.cost.toLocaleString("pt-BR", { maximumFractionDigits: 3 })}</td></tr>)}</tbody></table></div> : <Vazio>Nenhum modelo usado neste período.</Vazio>}</Pane></div></>;
+}

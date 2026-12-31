@@ -1,0 +1,29 @@
+# 31/12/2026: ttyai, site e painel (contêiner ttyai, /opt/ttyai). O programa roda no contêiner ttyai-cli, que não é publicado.
+http:
+  middlewares:
+    ttyai-ratelimit: { rateLimit: { average: 50, period: 1s, burst: 150 } }
+  routers:
+    https-ttyai:
+      rule: "Host(`ttyai.77-216-203-35.sslip.io`)"
+      service: ttyai
+      entryPoints: [https]
+      priority: 100
+      middlewares: [compressao-estevam@file, ttyai-ratelimit]
+      tls: { certResolver: letsencrypt }
+    # pacotes, eventos ao vivo e terminal: sem compressão, que seguraria a resposta
+    https-ttyai-direto:
+      rule: "Host(`ttyai.77-216-203-35.sslip.io`) && (PathPrefix(`/baixar/`) || PathPrefix(`/painel/ws/`) || Path(`/painel/api/ttyai/event`))"
+      service: ttyai
+      entryPoints: [https]
+      priority: 200
+      middlewares: [ttyai-ratelimit]
+      tls: { certResolver: letsencrypt }
+    http-ttyai:
+      rule: "Host(`ttyai.77-216-203-35.sslip.io`)"
+      service: ttyai
+      entryPoints: [http]
+      priority: 100
+      middlewares: [redirect-to-https@file]
+  services:
+    ttyai:
+      loadBalancer: { passHostHeader: true, servers: [{ url: "http://ttyai:3000/" }] }

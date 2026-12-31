@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import { PERGUNTAS } from "@/dados/perguntas";
+import { Cruz, Titulo } from "@/components/site/casca";
+export const metadata: Metadata = { title: "Perguntas frequentes", description: "Preço, modelos, privacidade, origem do código e problemas comuns da ttyai.", alternates: { canonical: "/perguntas" } };
+export default function Perguntas() { return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: PERGUNTAS.flatMap((g) => g[1]).map(([p, r]) => ({ "@type": "Question", name: p, acceptedAnswer: { "@type": "Answer", text: r } })) }) }} /><Titulo t="Perguntas frequentes" /><div className="caixa max-w-[980px] py-12">{PERGUNTAS.map(([t, l]) => <section key={t} className="mb-12"><h2 className="barra mb-3">{t}</h2>{l.map(([p, r]) => <details key={p} className="dobra"><summary>{p}</summary><div>{r}</div></details>)}</section>)}</div><Cruz l={[["/suporte", "Falar com a gente"], ["/docs/troubleshooting", "Solução de problemas"], ["/docs", "Documentação"]]} /></>; }

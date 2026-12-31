@@ -1,0 +1,10 @@
+"use client";
+import { useState } from "react";
+import { Copiar } from "./comando";
+export type Tema = { id: string; escuro: (string | null)[]; claro: (string | null)[] };
+const nome = (s: string) => s.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join(" ");
+export function Temas({ l }: { l: Tema[] }) {
+  const [m, setM] = useState<"escuro" | "claro">("escuro");
+  return <><div className="mb-7 flex gap-1.5" role="group" aria-label="Versão do tema">{(["escuro", "claro"] as const).map((x) => <button key={x} type="button" aria-pressed={m === x} onClick={() => setM(x)} className={`pilula ${m === x ? "bg-[var(--btn)] text-[var(--btn-t)]" : "border-[var(--linha-2)] text-[var(--t2)]"}`}>{x === "escuro" ? "Escuro" : "Claro"}</button>)}</div>
+    <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{l.map((t) => { const [bg, pn, bo, tx, mu, pr, se, ac, ok, av, er] = t[m].map((c) => c ?? undefined); return <li key={t.id} className="overflow-hidden rounded-xl border" style={{ background: bg, borderColor: bo ?? pn, color: tx }}><div className="p-4 font-mono text-[12.5px] leading-[1.75]" aria-hidden><p style={{ background: pn }} className="-mx-4 -mt-4 mb-3 border-l-2 px-4 py-2.5"><span style={{ color: pr }}>&gt; </span>arruma o cálculo do frete</p><p style={{ color: mu }}>→ Leu src/frete.ts</p><p style={{ color: er }}>- return peso * 2</p><p style={{ color: ok }}>+ return peso * tabela[regiao]</p><p><span style={{ color: se }}>12 testes</span> <span style={{ color: ac }}>passaram</span></p><p style={{ color: av }}>! 1 aviso</p></div><div className="flex items-center justify-between border-t px-4 py-2.5" style={{ borderColor: bo ?? pn, background: pn }}><b className="text-[14.5px] font-semibold">{nome(t.id)}</b><span className="flex items-center gap-1.5">{[pr, se, ac, ok, av, er].map((c, i) => <i key={i} className="size-3 rounded-full" style={{ background: c }} />)}<Copiar texto={t.id} rotulo={`Copiar o nome ${t.id}`} className="ml-1.5 grid size-8 place-items-center rounded-md hover:bg-black/10" /></span></div></li>; })}</ul></>;
+}

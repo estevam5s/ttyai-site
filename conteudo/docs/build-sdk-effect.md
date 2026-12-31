@@ -1,0 +1,98 @@
+
+`@opencode/sdk/effect` é o SDK de integração nativo do Effect. As operações retornam Effects e Streams tipados. Ao fechar
+o Scope que contém o host, você libera o roteador, os serviços de Location, as fibras e os registros de plugin.
+
+```sh
+bun add @opencode/sdk effect@4.0.1
+```
+
+## Criar um host
+
+Crie o host dentro de `Effect.scoped` e depois use os grupos de API gerados para ele ou o alias `sessions`.
+
+```ts
+import { AbsolutePath, Location, ttyai } from "@opencode/sdk/effect"
+import { Effect } from "effect"
+
+const program = Effect.scoped(
+  Effect.gen(function* () {
+    const ttyai = yield* ttyai.create()
+    const session = yield* ttyai.sessions.create({
+      location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
+    })
+    yield* ttyai.sessions.prompt({
+      sessionID: session.id,
+      text: "Review the current changes",
+    })
+    return session
+  }),
+)
+
+const session = await Effect.runPromise(program)
+```
+
+O host incorporado usa os mesmos valores de schema, erros declarados, opções de requisição e Streams que
+o `@opencode/client/effect`.
+
+```ts
+const info = yield* ttyai.server.info()
+const sessions = yield* ttyai.sessions.list()
+```
+
+## Transmitir eventos
+
+Os endpoints de streaming retornam valores `Stream` do Effect. Faça fork dos consumidores no Scope do host quando eles devem rodar em
+segundo plano.
+
+```ts
+import { Effect, Stream } from "effect"
+
+yield* ttyai.events.subscribe().pipe(
+  Stream.runForEach((event) => Effect.logInfo("ttyai event", { type: event.type })),
+  Effect.forkScoped,
+)
+```
+
+## Personalizar
+
+Personalize a sua instância do ttyai registrando plugins Effect. Use o host incorporado
+para personalizar agentes, modelos, ferramentas e outros comportamentos:
+
+```ts
+import { Plugin } from "@opencode/plugin/effect"
+import { Effect } from "effect"
+
+const plugin = Plugin.define({
+  id: "customize-agent",
+  effect: (ctx) =>
+    Effect.gen(function* () {
+      const agent = ctx.agent
+      yield* agent.transform((agents) => {
+        agents.update("build", (agent) => {
+          agent.description = "Builds features and fixes bugs for our team"
+        })
+      })
+    }),
+})
+
+yield* ttyai.plugin(plugin)
+```
+
+Consulte a [documentação completa de plugins Effect](/docs/build/plugins/effect) para hooks de plugin,
+transformações, ferramentas e o contexto completo de plugin.
+
+## Layer
+
+Use `ttyai.layer()` quando o host incorporado precisar funcionar como serviço da aplicação.
+
+```ts
+import { ttyai } from "@opencode/sdk/effect"
+import { Effect } from "effect"
+
+const program = Effect.gen(function* () {
+  const ttyai = yield* ttyai.Service
+  return yield* ttyai.server.info()
+})
+
+const health = await Effect.runPromise(program.pipe(Effect.provide(ttyai.layer())))
+```

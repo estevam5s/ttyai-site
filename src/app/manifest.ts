@@ -1,0 +1,2 @@
+import type { MetadataRoute } from "next";
+export default function manifest(): MetadataRoute.Manifest { return { name: "ttyai", short_name: "ttyai", description: "Agente de IA para o terminal", start_url: "/painel", scope: "/", display: "standalone", background_color: "#1a1a1a", theme_color: "#1a1a1a", lang: "pt-BR", icons: [{ src: "/brand/icone-192.png", sizes: "192x192", type: "image/png" }, { src: "/brand/icone-512.png", sizes: "512x512", type: "image/png" }] }; }

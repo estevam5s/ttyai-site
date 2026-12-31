@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { DOCS, DOCS_GRUPOS } from "@/lib/dados";
+export const metadata: Metadata = { title: "Documentação", description: "Como configurar e usar a ttyai: provedores, permissões, agentes, skills, MCP, plugins e a API.", alternates: { canonical: "/docs" } };
+export default function Docs() { return <article className="py-10 lg:py-14"><h1 className="!text-[clamp(32px,4vw,46px)]">Documentação</h1><p className="mt-4 max-w-[66ch] text-[18px] text-[var(--t2)]">São {DOCS.length} páginas. Está começando? Vá primeiro por <Link href="/comecar" className="text-[var(--laca-t)] underline underline-offset-4">Primeiros passos</Link>.</p>{DOCS_GRUPOS.map(([t, l]) => <section key={t} className="mt-12"><h2 className="barra mb-5 !text-[20px]">{t}</h2><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{l.map((s) => DOCS.find((d) => d.slug === s)).filter((d) => d !== undefined).map((d) => <Link key={d.slug} href={`/docs/${d.slug}`} prefetch={false} className="cartao"><b>{d.titulo}</b><p className="line-clamp-3">{d.desc}</p></Link>)}</div></section>)}</article>; }

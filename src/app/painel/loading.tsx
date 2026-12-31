@@ -1,0 +1,1 @@
+export default function Carregando() { return <div role="status" className="grid animate-pulse gap-3 sm:grid-cols-2 lg:grid-cols-4"><span className="sr-only">Carregando</span>{[2, 1, 1, 2, 1, 1].map((n, i) => <div key={i} className={`cb-pane h-[230px] ${n === 2 ? "sm:col-span-2" : ""}`} />)}</div>; }

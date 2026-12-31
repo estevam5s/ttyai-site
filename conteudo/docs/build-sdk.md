@@ -1,0 +1,96 @@
+
+O `@opencode/sdk` hospeda o ttyai diretamente dentro da sua aplicação. Diferente do
+[cliente de rede](/docs/build/client), ele monta o servidor do ttyai e encaminha as chamadas de API
+pelo roteador HTTP dele na memória. Não abre listener HTTP nem adiciona um salto de rede
+entre cliente e servidor.
+
+Para Cloudflare Durable Objects, consulte o [guia do Cloudflare](/docs/build/sdk/cloudflare).
+
+Instale o SDK:
+
+```sh
+bun add @opencode/sdk
+```
+
+## Criar um host
+
+`ttyai.create()` retorna um host cujo ciclo de vida fica sob sua responsabilidade. Use `await using` para
+liberar o roteador, os serviços de Location, as fibras e os registros de plugin vinculados ao escopo do host:
+
+```ts
+import { ttyai } from "@opencode/sdk"
+
+await using ttyai = await ttyai.create()
+const session = await ttyai.sessions.create({
+  location: { directory: "/workspace" },
+})
+
+await ttyai.sessions.prompt({
+  sessionID: session.id,
+  text: "Review the current changes",
+})
+```
+
+Chame `await ttyai.close()` explicitamente quando o gerenciamento explícito de recursos não estiver
+disponível.
+
+O host incorporado usa os mesmos valores Promise, erros declarados, opções de requisição
+e streams `AsyncIterable` que o `@opencode/client`. Ele expõe o
+cliente gerado completo e adiciona os aliases de conveniência `sessions` e `events`
+para os grupos de sessão e de evento.
+
+## Worktrees
+
+As operações de worktree exigem um `projectID`. As operações de criação e atualização carregam a configuração e os plugins do checkout
+canônico salvo do projeto. A listagem só lê o inventário salvo. A remoção ativa os plugins canônicos e usa a estratégia
+registrada; se a estratégia não estiver disponível, a operação falha.
+
+```ts
+const projectID = session.projectID
+const worktree = await ttyai.worktree.create({ projectID, name: "task" })
+await ttyai.worktree.refresh({ projectID })
+await ttyai.worktree.remove({ projectID, directory: worktree.directory, force: false })
+```
+
+A atualização localiza worktrees nas raízes conhecidas dos checkouts usando todas as estratégias disponíveis. Registre uma estratégia personalizada
+pela [transformação de worktree de um plugin](/docs/build/plugins/server#worktrees).
+
+## Transmitir eventos
+
+```ts
+for await (const event of ttyai.events.subscribe()) {
+  console.log(event.type)
+}
+```
+
+Passe um `AbortSignal` nas opções de requisição geradas ou interrompa a
+iteração para cancelar a leitura do corpo da resposta.
+
+## Personalizar
+
+Personalize a sua instância do ttyai registrando plugins. Passe plugins para
+`ttyai.create()` para personalizar agentes, modelos, ferramentas e outros comportamentos quando
+o host incorporado iniciar:
+
+```ts
+import { Plugin } from "@opencode/plugin"
+import { ttyai } from "@opencode/sdk"
+
+const plugin = Plugin.define({
+  id: "customize-agent",
+  async setup(ctx) {
+    await ctx.agent.transform((agents) => {
+      agents.update("build", (agent) => {
+        agent.description = "Builds features and fixes bugs for our team"
+      })
+    })
+  },
+})
+
+await using ttyai = await ttyai.create({ plugins: [plugin] })
+```
+
+Chame `await ttyai.plugin(plugin)` para registrar outro plugin depois da inicialização.
+
+Consulte a [documentação completa de plugins](/docs/build/plugins/server) para hooks de plugin,
+transformações, ferramentas e o contexto completo de plugin.

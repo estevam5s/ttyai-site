@@ -1,0 +1,7 @@
+"use client";
+export type Arq = { file: string; patch: string; additions: number; deletions: number; status: string };
+const S: Record<string, string> = { added: "novo", deleted: "apagado", modified: "alterado" };
+export function Diff({ l }: { l: Arq[] }) {
+  if (!l.length) return <p className="cb-hatch rounded-[18px] px-6 py-7 text-center text-[13.5px] text-muted-foreground">Nenhum arquivo mudou.</p>;
+  return <div className="grid gap-3">{l.map((a) => <details key={a.file} open={l.length < 4} className="cb-pane overflow-hidden !p-0"><summary className="flex cursor-pointer items-center gap-3 px-4 py-3 text-[13.5px]"><code className="min-w-0 flex-1 truncate">{a.file}</code><span className="text-muted-foreground">{S[a.status] ?? a.status}</span><span className="cb-num text-[var(--cb-up)]">+{a.additions}</span><span className="cb-num text-[var(--cb-down)]">-{a.deletions}</span></summary><pre className="cb-scroll max-h-[460px] overflow-auto border-t border-border py-2 font-mono text-[12.5px] leading-[1.6]">{a.patch.split("\n").filter((x) => !/^(diff|index|---|\+\+\+|=====|Index:)/.test(x)).map((x, i) => <span key={i} className="block min-w-max px-4" style={x[0] === "+" ? { background: "var(--cb-up-soft)", color: "var(--cb-up)" } : x[0] === "-" ? { background: "var(--cb-down-soft)", color: "var(--cb-down)" } : x.startsWith("@@") ? { opacity: 0.55 } : undefined}>{x || " "}</span>)}</pre></details>)}</div>;
+}
