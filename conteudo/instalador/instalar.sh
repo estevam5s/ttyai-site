@@ -47,9 +47,9 @@ principal() {
 
   local arquivo="ttyai-$alvo.tar.gz" base="$site/baixar/$versao"
   # sem "local": a limpeza roda depois que a função termina
-  tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+  tmp="$(mktemp -d "${TMPDIR:-/tmp}/ttyai.XXXXXX")"; trap 'rm -rf "$tmp"' EXIT
   diz "ttyai $versao para $alvo"
-  curl -fL --retry 3 --progress-bar -o "$tmp/$arquivo" "$base/$arquivo" || falha "O download falhou: $base/$arquivo"
+  curl -fL --retry 3 --progress-bar -o "$tmp/$arquivo" "$base/$arquivo" || falha "O download falhou: $base/$arquivo. Confira a internet e o espaço no disco."
   curl -fsSL --retry 3 -o "$tmp/SOMAS.txt" "$base/SOMAS.txt" || falha "Não consegui baixar os códigos de conferência."
 
   local espera tem
