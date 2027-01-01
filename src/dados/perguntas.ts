@@ -1,9 +1,9 @@
 export const PERGUNTAS: [string, [string, string][]][] = [
   ["Preço e modelos", [
     ["A ttyai é paga?", "Não. O programa é gratuito e tem código aberto, com licença MIT. O que pode custar é o modelo, cobrado pelo provedor que você escolher."],
-    ["Preciso de uma chave para experimentar?", "Não. Na primeira vez aparecem modelos gratuitos do OpenCode Zen, um serviço da equipe do opencode, com limite e regras deles. Para trabalho sério, use a sua chave ou um modelo no próprio computador."],
+    ["Preciso de uma chave para experimentar?", "Não. O comando ttyai local baixar traz um modelo que roda no seu computador, sem chave e sem conta. Ele é mais fraco que os da nuvem: serve para perguntas, textos e tarefas pequenas."],
     ["Posso usar minha assinatura do ChatGPT, do Claude ou do Copilot?", "Depende de cada serviço. A tela de conexão mostra quais aceitam login. Alguns provedores restringem o uso da assinatura fora dos aplicativos deles: confira as regras antes."],
-    ["Funciona sem internet?", "Funciona com modelo local, por LM Studio, Ollama ou llama.cpp. A qualidade depende do modelo e do computador."],
+    ["Funciona sem internet?", "Funciona com modelo local. A ttyai baixa e liga um com ttyai local, e também conversa com o Ollama e o LM Studio. A qualidade depende do modelo e do computador."],
   ]],
   ["Seus dados", [
     ["O meu código passa pelo servidor de vocês?", "Não. O programa fala direto com o provedor do modelo. Este site só recebe o pedido de download e a pergunta se há versão nova."],

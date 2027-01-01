@@ -13,4 +13,4 @@ export async function GET(req: Request, c: P) {
   if (!req.headers.get("range")) void q("insert into baixadas (dia, versao, alvo) values ((now() at time zone 'America/Sao_Paulo')::date, $1, $2) on conflict (dia, versao, alvo) do update set n = baixadas.n + 1", [versao, alvo]).catch(() => null);
   return new Response(f.readableWebStream({ autoClose: true } as never) as unknown as ReadableStream, { headers: { "content-type": "application/gzip", "content-length": String(p.bytes), "content-disposition": `attachment; filename="${arquivo}"`, "cache-control": "public, max-age=86400, immutable", etag: `"${p.sha256.slice(0, 32)}"` } });
 }
-export async function HEAD(_: Request, c: P) { const { x } = await acha(c); return new Response(null, x ? { headers: { "content-length": String(x[1].bytes), "content-type": "application/gzip" } } : { status: 404 }); }
+export async function HEAD(_: Request, c: P) { const { x } = await acha(c); return new Response(null, x ? { headers: { "content-length": String(x[1].bytes), "x-tamanho": String(x[1].bytes), "content-type": "application/gzip" } } : { status: 404 }); }

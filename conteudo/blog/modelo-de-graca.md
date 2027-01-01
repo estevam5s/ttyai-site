@@ -10,7 +10,9 @@ A ttyai não vende modelo. Ela conversa com o que você já tem: uma chave, uma 
 
 ## Sem configurar nada
 
-Ao abrir pela primeira vez, aparecem modelos gratuitos do serviço OpenCode Zen, mantido pela equipe do opencode, não por nós. Servem para experimentar. A lista muda, tem limite, e o que você escreve passa pelos servidores deles. Leia as regras do serviço antes de usar em código de trabalho.
+Rode `ttyai local baixar`. A ttyai olha quanta memória o computador tem, sugere um modelo que cabe, baixa, confere o arquivo e liga. Não há chave, conta nem limite, e nada do que você escreve sai da máquina.
+
+Até a versão 1.1 apareciam também os modelos gratuitos do OpenCode Zen. O serviço passou a recusar programas que não sejam o opencode, então eles saíram da lista na 1.2.
 
 ## Com a chave da NVIDIA
 
@@ -24,7 +26,7 @@ Foi assim que fizemos o primeiro teste da versão 1.0: um arquivo com `a - b` on
 
 ## No seu computador
 
-Com LM Studio, Ollama ou llama.cpp nada sai da máquina. Modelos pequenos erram mais ao usar ferramentas: prefira os que declaram suporte a isso. Em [Provedores](/docs/providers) há um exemplo de configuração.
+Quem já usa o Ollama ou o LM Studio pode continuar com eles: a ttyai encontra o que está aberto. Modelos pequenos erram mais ao usar ferramentas, então prefira os que declaram suporte a isso. O guia completo está em [Modelos no seu computador](/docs/local).
 
 ## Quanto custa o resto
 

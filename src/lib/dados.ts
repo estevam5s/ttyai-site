@@ -22,7 +22,7 @@ export const lerDoc = (slug: string) => readFileSync(path.join(process.cwd(), "c
 /** Provedores que muita gente procura primeiro. É só ordem de exibição. */
 export const PROCURADOS = ["anthropic", "openai", "google", "nvidia", "openrouter", "xai", "deepseek", "mistral", "groq", "amazon-bedrock", "azure", "github-copilot", "lmstudio", "huggingface", "moonshotai", "zai", "cerebras", "togetherai"];
 export const DOCS_GRUPOS: [string, string[]][] = [
-  ["Comece aqui", ["config", "providers", "models", "instructions", "permissions", "tools", "attachments", "troubleshooting"]],
+  ["Comece aqui", ["config", "providers", "models", "local", "instructions", "permissions", "tools", "attachments", "troubleshooting"]],
   ["No terminal", ["cli-tui", "cli-commands", "cli-keybinds", "cli-config", "cli-theme", "themes", "cli-acp"]],
   ["Ampliar", ["agents", "commands", "skills", "mcp-servers", "plugins", "cli-plugins", "formatters", "references", "websearch"]],
   ["Por dentro", ["compaction", "warming", "snapshots", "policies", "network", "migrate-v1"]],

