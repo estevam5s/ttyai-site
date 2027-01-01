@@ -63,6 +63,12 @@ Os comandos comuns incluem `/new`, `/sessions`, `/models`, `/agents`, `/undo`, `
 
 Depois de uma atualização, o ttyai mostra as novidades da versão uma única vez na tela inicial. Execute `/highlights` para revê-las ou defina `"highlights": false` em [`cli.json`](/docs/cli/config#alerts) para impedir que apareçam automaticamente.
 
+A lista aparece logo abaixo do campo, com o nome de um lado e a explicação do outro. Use as setas para andar, **Tab** para completar e **Esc** para fechar.
+
+## Primeiro uso
+
+Na primeira vez, o ttyai abre uma configuração curta, em cinco passos. Dá para pular qualquer passo e refazer tudo depois com `/comecar`. Para abrir sempre direto na conversa, defina a variável `TTYAI_SEM_INICIO=1`.
+
 ## Perguntas paralelas
 
 Execute `/btw <question>` para fazer uma pergunta rápida sobre a conversa até aqui. O ttyai usa o contexto da sessão e o modelo atual
