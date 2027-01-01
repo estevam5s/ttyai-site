@@ -69,7 +69,9 @@
     if (-not $linha -or ($linha -split "\s+")[0] -ne $tem) { throw "O código SHA-256 não bate. Nada foi instalado." }
     Diz "Pacote conferido com o código SHA-256"
 
-    tar -xzf $pacote -C $tmp
+    # O tar do proprio Windows: o do Git, quando vem antes no PATH, le C: como nome de maquina.
+    $tar = Join-Path $env:SystemRoot "System32\tar.exe"; if (-not (Test-Path -LiteralPath $tar)) { $tar = "tar" }
+    & $tar -xzf $pacote -C $tmp
     if ($LASTEXITCODE -ne 0) { throw "Não consegui abrir o pacote. O tar vem no Windows 10 (1803) ou mais novo." }
     New-Item -ItemType Directory -Force -Path $destino | Out-Null
     $exe = Join-Path $destino "ttyai.exe"
