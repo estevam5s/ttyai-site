@@ -41,5 +41,7 @@ jobs:
           (Get-Command ttyai).Source
           ttyai --version
           if ($LASTEXITCODE -ne 0) { exit 1 }
-          ttyai --help | Select-Object -First 20
-          ttyai models | Select-Object -First 5
+          $ajuda = ttyai --help; $ajuda[0..19]
+          $modelos = ttyai models; $modelos[0..4]
+          if (-not $modelos) { exit 1 }
+          exit 0
