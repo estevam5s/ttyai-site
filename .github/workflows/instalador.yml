@@ -20,9 +20,11 @@ jobs:
           export PATH="$HOME/.ttyai/bin:$HOME/.local/bin:$PATH"
           uname -m
           command -v ttyai
-          ttyai --version
+          V=$(curl -fsSL https://raw.githubusercontent.com/estevam5s/ttyai-site/main/src/lib/marca.ts | sed -n 's/.*VERSAO = "\(.*\)".*/\1/p')
+          ttyai --version | grep -F "$V"
           ttyai --help | head -20
-          ttyai models | head -5
+          ttyai local
+          if ttyai models | grep "^opencode/"; then echo "modelo que nao funciona na lista"; exit 1; fi
   windows:
     strategy:
       fail-fast: false
@@ -42,6 +44,9 @@ jobs:
           ttyai --version
           if ($LASTEXITCODE -ne 0) { exit 1 }
           $ajuda = ttyai --help; $ajuda[0..19]
-          $modelos = ttyai models; $modelos[0..4]
-          if (-not $modelos) { exit 1 }
+          $v = [regex]::Match((irm https://raw.githubusercontent.com/estevam5s/ttyai-site/main/src/lib/marca.ts), 'VERSAO = "([\d.]+)"').Groups[1].Value
+          if ((ttyai --version) -notmatch [regex]::Escape($v)) { exit 1 }
+          ttyai local
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if ((ttyai models) -match '^opencode/') { exit 1 }
           exit 0
