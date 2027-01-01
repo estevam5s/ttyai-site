@@ -1,0 +1,45 @@
+name: Prova do instalador
+# Instala pelo endereço público, como qualquer pessoa, e abre o programa em máquinas limpas.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [macos-15-intel, macos-15, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    steps:
+      - name: Instalar
+        run: curl -fsSL https://ttyai.77-216-203-35.sslip.io/instalar.sh | bash
+      - name: Abrir
+        run: |
+          export PATH="$HOME/.ttyai/bin:$HOME/.local/bin:$PATH"
+          uname -m
+          command -v ttyai
+          ttyai --version
+          ttyai --help | head -20
+          ttyai models | head -5
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        maquina: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.maquina }}
+    timeout-minutes: 15
+    steps:
+      - name: Instalar
+        shell: powershell
+        run: irm https://ttyai.77-216-203-35.sslip.io/instalar.ps1 | iex
+      - name: Abrir
+        shell: powershell
+        run: |
+          $env:PATH = [Environment]::GetEnvironmentVariable('PATH','User') + ';' + $env:PATH
+          (Get-Command ttyai).Source
+          ttyai --version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          ttyai --help | Select-Object -First 20
+          ttyai models | Select-Object -First 5
