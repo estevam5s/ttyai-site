@@ -20,11 +20,11 @@ export const TEMA = {
   janela: "cb-float m-auto w-[min(440px,calc(100vw-32px))] rounded-[24px] p-6 text-[color:var(--cb-text)] shadow-2xl backdrop:bg-black/50",
 };
 export const TEMA_LOGIN: Tema = {
-  suave: "cb-muted",
-  linha: "border-[var(--cb-line)]",
-  rotulo: "mb-1.5 block text-[13px] font-semibold",
-  campo: "cb-input",
-  principal: "cb-btn cb-btn-ink",
-  secundario: "cb-btn",
-  erro: "rounded-[12px] bg-[var(--cb-down-soft)] px-3 py-2 text-[13.5px] font-semibold text-[var(--cb-down)]",
+  suave: "lg-suave",
+  linha: "lg-linha",
+  rotulo: "mb-1.5 block text-[14px] font-medium",
+  campo: "lg-campo",
+  principal: "lg-p",
+  secundario: "lg-b",
+  erro: "lg-e",
 };
