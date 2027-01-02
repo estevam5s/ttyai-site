@@ -101,6 +101,8 @@ bonito() { [ -t 1 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != dumb ]; }
 L=$'\033[38;5;209m'; F=$'\033[2m'; N=$'\033[1m'; Z=$'\033[0m'
 abertura() {
   if ! bonito; then diz "ttyai $1 para $2"; return 0; fi
+  # na atualização, quem já desenhou a marca foi o programa
+  if [ -n "${TTYAI_ATUALIZA:-}" ]; then printf '  %sbaixando a %s para %s%s\n\n' "$F" "$1" "$2" "$Z"; return 0; fi
   local m=('  ▄▄▄▄▄▄▄▄   ' ' ██████████▄▄' ' █ ▀▄  ▒▒ █▀▄' '  ▀██████▀   ')
   local t=('  ▄   ▄           ▄ ' ' ▀█▀▀▀█▀▀█  █ ▀▀▀█ ▄' '  █   █  █▄▄█ █▀▀█ █' '  ▀▀  ▀▀ ▀▀▀█ ▀▀▀▀ ▀')
   local i x cor1 cor2
