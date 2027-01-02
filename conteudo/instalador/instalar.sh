@@ -103,9 +103,15 @@ abertura() {
   if ! bonito; then diz "ttyai $1 para $2"; return 0; fi
   local m=('  ▄▄▄▄▄▄▄▄   ' ' ██████████▄▄' ' █ ▀▄  ▒▒ █▀▄' '  ▀██████▀   ')
   local t=('  ▄   ▄           ▄ ' ' ▀█▀▀▀█▀▀█  █ ▀▀▀█ ▄' '  █   █  █▄▄█ █▀▀█ █' '  ▀▀  ▀▀ ▀▀▀█ ▀▀▀▀ ▀')
-  local i
-  printf '\n'
-  for i in 0 1 2 3; do printf '%s%s%s %s%s%s\n' "$L" "${m[$i]}" "$Z" "$N" "${t[$i]}" "$Z"; sleep 0.07; done
+  local i x cor1 cor2
+  # a marca acende da brasa até a cor cheia, em seis quadros, e uma faísca passa por cima
+  printf '\n\033[?25l'
+  for x in 52 88 130 173 223 209; do
+    cor1=$'\033[38;5;'"${x}m"; cor2=$'\033[38;5;'"$((x == 52 ? 236 : x == 88 ? 239 : x == 130 ? 243 : x == 173 ? 248 : 255))m"
+    for i in 0 1 2 3; do printf '\033[2K%s%s%s %s%s%s%s\n' "$cor1" "${m[$i]}" "$Z" "$N" "$cor2" "${t[$i]}" "$Z"; done
+    sleep 0.08; [ "$x" = 209 ] || printf '\033[4A'
+  done
+  printf '\033[?25h'
   printf '\n  %sversão %s para %s%s\n\n' "$F" "$1" "$2" "$Z"
 }
 limpa() { if bonito; then printf '\r\033[2K'; fi; }
@@ -143,10 +149,15 @@ baixa() {
 }
 fim() {
   if ! bonito; then printf '\n%s e rode:\n\n  ttyai\n\n' "$1"; return 0; fi
+  # uma linha de brasa corre a tela antes do recado final
+  local i; for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18; do printf '%s━━%s' $'\033[38;5;'"$((i < 7 ? 209 : i < 13 ? 216 : 223))m" "$Z"; sleep 0.015; done; printf '\n'
+  # quem atualiza vê as novidades em seguida, contadas pelo programa novo
+  [ -z "${TTYAI_ATUALIZA:-}" ] || return 0
   printf '\n  %sPronto.%s %s e rode:\n\n' "$N" "$Z" "$1"
   printf '    %sttyai%s                abre o agente\n' "$L" "$Z"
   printf '    %sttyai local baixar%s   baixa um modelo que roda aqui, sem chave\n' "$L" "$Z"
-  printf '    %sttyai run "pedido"%s   responde e sai\n\n' "$L" "$Z"
+  printf '    %sttyai run "pedido"%s   responde e sai\n' "$L" "$Z"
+  printf '    %sttyai upgrade%s        atualiza, sem instalar de novo\n\n' "$L" "$Z"
 }
 diz() { limpa; printf '\033[38;5;209m✓\033[0m %s\n' "$1"; }
 falha() { limpa; printf '\033[31mNão deu:\033[0m %s\n' "$1" >&2; exit 1; }

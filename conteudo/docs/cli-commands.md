@@ -591,22 +591,57 @@ $ ttyai debug --help
 
 ## upgrade
 
-Atualiza o ttyai para a versão mais recente ou uma versão específica. Alias: `update`.
+Atualiza a ttyai, sem precisar instalar de novo. `ttyai update` e `ttyai atualizar` fazem o mesmo.
 
 ```bash
 $ ttyai upgrade
 ```
 
-Atualize para uma versão específica com um gerenciador de pacotes específico.
+Quem instalou pelo site vê o download com barra, velocidade e tempo que falta. O pacote é conferido com o código SHA-256, o programa novo é testado antes de o comando terminar, e a tela mostra o que mudou. Se algo falhar, a versão que você usava continua no lugar.
+
+Só saber se há versão nova:
 
 ```bash
-$ ttyai upgrade 2.0.21 --method bun
+$ ttyai upgrade --check
 ```
 
-Veja todos os subcomandos e flags.
+Ir para uma versão escolhida, também para voltar atrás:
 
 ```bash
-$ ttyai upgrade --help
+$ ttyai upgrade 1.4.0
+```
+
+Quem instalou por um gerenciador de pacotes pode dizer qual:
+
+```bash
+$ ttyai upgrade --method bun
+```
+
+## saude
+
+Examina o que costuma dar problema e diz o que fazer em cada caso: cópias repetidas no PATH, versão, terminal, Git, disco, memória, modelos locais, chaves e o serviço. Só lê, e nunca mostra o valor de uma chave. `ttyai doctor` faz o mesmo.
+
+```bash
+$ ttyai saude
+$ ttyai saude --json
+```
+
+## novidades
+
+Mostra o que mudou na versão instalada. `--todas` mostra as anteriores.
+
+```bash
+$ ttyai novidades --todas
+```
+
+## efeitos
+
+Troca o desenho de fundo da tela inicial: `chuva`, `estrelas`, `brasas`, `ondas` ou `nenhum`. Dentro da ttyai, `/efeito` passa para o próximo e `/animacoes` desliga todo movimento.
+
+```bash
+$ ttyai efeitos
+$ ttyai efeitos estrelas
+$ ttyai efeitos ver
 ```
 
 ## uninstall

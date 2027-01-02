@@ -89,6 +89,6 @@
       Diz "Acrescentei a pasta ao PATH do seu usuário"
     }
     if (($env:Path -split ";") -notcontains $destino) { $env:Path = "$env:Path;$destino" }
-    Write-Host "`n  Pronto. Entre na pasta de um projeto e rode:`n`n    ttyai                abre o agente`n    ttyai local baixar   baixa um modelo que roda aqui, sem chave`n"
+    Write-Host "`n  Pronto. Entre na pasta de um projeto e rode:`n`n    ttyai                abre o agente`n    ttyai local baixar   baixa um modelo que roda aqui, sem chave`n    ttyai upgrade        atualiza, sem instalar de novo`n"
   } finally { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
 }
